@@ -358,6 +358,7 @@ html, body, #app {
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.15);
   background: rgba(24, 14, 42, 0.5);
   backdrop-filter: blur(20px);
+  z-index: 1000;
 }
 
 @keyframes slideUp {

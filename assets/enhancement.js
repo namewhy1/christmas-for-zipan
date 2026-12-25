@@ -348,6 +348,22 @@
     createStars();
     createGlowOrbs();
 
+    // 确保控制栏显示 - 强制移除隐藏类
+    const act2Bar = document.getElementById('act2-bar');
+    if (act2Bar) {
+      act2Bar.classList.remove('hidden');
+      // 使用 MutationObserver 监控控制栏，防止被其他脚本隐藏
+      new MutationObserver((mutations) => {
+        mutations.forEach((mutation) => {
+          if (mutation.type === 'attributes' && mutation.attributeName === 'class') {
+            if (act2Bar.classList.contains('hidden')) {
+              act2Bar.classList.remove('hidden');
+            }
+          }
+        });
+      }).observe(act2Bar, { attributes: true, attributeFilter: ['class'] });
+    }
+
     // 增强交互
     enhanceButtonInteractions();
     addRippleAnimation();

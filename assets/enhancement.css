@@ -1,10 +1,14 @@
 /* ==================== 全面美化增强 ==================== */
 
-/* 根变量优化 */
+/* 根变量优化 - 圣诞主题配色 */
 :root {
-  --primary-gradient: linear-gradient(135deg, #ff6cb8 0%, #ffa3d8 50%, #9ee7ff 100%);
-  --secondary-gradient: linear-gradient(135deg, #f8d5e2 0%, #e8c5ff 50%, #c0e8ff 100%);
-  --accent-glow: 0 0 20px #ff85c0, 0 0 40px #ff85c042, inset 0 0 20px #ffffff1f;
+  --primary-gradient: linear-gradient(135deg, #ff477e 0%, #ff6cb8 50%, #9ee7ff 100%);
+  --secondary-gradient: linear-gradient(135deg, #ff8fa3 0%, #e8c5ff 50%, #a8d8ff 100%);
+  --accent-glow: 0 0 20px #ff6cb8, 0 0 40px #ff6cb866, inset 0 0 20px #ffffff1f;
+  --tree-gold: #ffd700;
+  --tree-crimson: #dc143c;
+  --tree-cyan: #00ced1;
+  --tree-silver: #c0c0c0;
   --smooth-transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
@@ -14,13 +18,14 @@ body {
   overflow: hidden;
 }
 
-/* 增强背景渐变 */
+/* 增强背景渐变 - 圣诞夜深色主题 */
 html, body, #app {
-  background: radial-gradient(ellipse at 50% 20%, #2a1545 0%, #1a0c30 35%, #0b0618 65%, #05030c 100%);
+  background: radial-gradient(ellipse at 50% 30%, #1a0525 0%, #0d0214 40%, #05010a 80%, #020005 100%);
   background-attachment: fixed;
+  overflow: hidden;
 }
 
-/* 添加浮动粒子效果 */
+/* 添加浮动粒子效果 - 彩色圣诞粒子 */
 #app::before {
   content: '';
   position: fixed;
@@ -28,17 +33,19 @@ html, body, #app {
   pointer-events: none;
   z-index: 2;
   background-image:
-    radial-gradient(2px 2px at 20% 30%, rgba(255, 255, 255, 0.5), transparent),
-    radial-gradient(2px 2px at 60% 70%, rgba(255, 196, 230, 0.4), transparent),
-    radial-gradient(1px 1px at 50% 50%, rgba(158, 231, 255, 0.3), transparent);
-  background-size: 200px 200px, 150px 150px, 100px 100px;
+    radial-gradient(2px 2px at 20% 30%, rgba(255, 255, 255, 0.6), transparent),
+    radial-gradient(2px 2px at 60% 70%, rgba(220, 20, 60, 0.4), transparent),
+    radial-gradient(1px 1px at 50% 50%, rgba(0, 206, 209, 0.3), transparent),
+    radial-gradient(2px 2px at 30% 60%, rgba(255, 215, 0, 0.3), transparent),
+    radial-gradient(1px 1px at 80% 20%, rgba(255, 196, 230, 0.3), transparent);
+  background-size: 300px 300px, 250px 250px, 200px 200px, 180px 180px, 150px 150px;
   background-repeat: repeat;
-  animation: shimmer-bg 8s ease-in-out infinite;
+  animation: shimmer-bg 10s ease-in-out infinite;
 }
 
 @keyframes shimmer-bg {
-  0%, 100% { background-position: 0 0, 0 0, 0 0; opacity: 0.3; }
-  50% { background-position: 50px 50px, 30px 30px, 20px 20px; opacity: 0.6; }
+  0%, 100% { background-position: 0 0, 0 0, 0 0, 0 0, 0 0; opacity: 0.25; }
+  50% { background-position: 100px 50px, 50px 100px, 75px 25px, 25px 75px, 50px 25px; opacity: 0.55; }
 }
 
 /* ==================== Intro 开场动画增强 ==================== */
@@ -61,18 +68,32 @@ html, body, #app {
 
 .intro-title {
   animation: titleGlow 2s ease-in-out infinite;
-  text-shadow: 0 0 30px rgba(255, 108, 184, 0.4), 0 0 60px rgba(158, 231, 255, 0.2);
+  text-shadow:
+    0 0 30px rgba(255, 71, 126, 0.6),
+    0 0 60px rgba(255, 71, 126, 0.4),
+    0 0 90px rgba(255, 215, 0, 0.3),
+    0 0 120px rgba(0, 206, 209, 0.2);
   letter-spacing: 0.08em;
 }
 
 @keyframes titleGlow {
-  0%, 100% { filter: drop-shadow(0 4px 26px rgba(255, 140, 208, 0.4)); }
-  50% { filter: drop-shadow(0 8px 40px rgba(255, 140, 208, 0.7)); }
+  0%, 100% {
+    filter: drop-shadow(0 4px 26px rgba(255, 71, 126, 0.4))
+            drop-shadow(0 8px 40px rgba(255, 215, 0, 0.2));
+  }
+  50% {
+    filter: drop-shadow(0 8px 40px rgba(255, 71, 126, 0.7))
+            drop-shadow(0 12px 60px rgba(255, 215, 0, 0.4))
+            drop-shadow(0 16px 80px rgba(0, 206, 209, 0.3));
+  }
 }
 
 .intro-subtitle {
   animation: subtitleFloat 3s ease-in-out infinite;
-  text-shadow: 0 0 20px rgba(255, 128, 196, 0.5);
+  text-shadow:
+    0 0 20px rgba(255, 128, 196, 0.5),
+    0 0 40px rgba(255, 215, 0, 0.3),
+    0 0 60px rgba(0, 206, 209, 0.2);
 }
 
 @keyframes subtitleFloat {
@@ -83,7 +104,10 @@ html, body, #app {
 .intro-btn {
   position: relative;
   overflow: hidden;
-  box-shadow: 0 8px 32px rgba(255, 120, 192, 0.4);
+  box-shadow:
+    0 8px 32px rgba(255, 120, 192, 0.4),
+    0 0 40px rgba(255, 215, 0, 0.3),
+    inset 0 0 20px rgba(255, 255, 255, 0.1);
   animation: buttonPulse 2s ease-in-out infinite;
 }
 
@@ -94,8 +118,8 @@ html, body, #app {
   left: -100%;
   width: 100%;
   height: 100%;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
-  transition: left 0.5s;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent, rgba(255, 215, 0, 0.2), transparent);
+  transition: left 0.6s;
 }
 
 .intro-btn:hover::before {
@@ -103,8 +127,21 @@ html, body, #app {
 }
 
 @keyframes buttonPulse {
-  0%, 100% { transform: scale(1); box-shadow: 0 8px 32px rgba(255, 120, 192, 0.4); }
-  50% { transform: scale(1.02); box-shadow: 0 12px 48px rgba(255, 140, 208, 0.7); }
+  0%, 100% {
+    transform: scale(1);
+    box-shadow:
+      0 8px 32px rgba(255, 120, 192, 0.4),
+      0 0 40px rgba(255, 215, 0, 0.3),
+      inset 0 0 20px rgba(255, 255, 255, 0.1);
+  }
+  50% {
+    transform: scale(1.03);
+    box-shadow:
+      0 12px 48px rgba(255, 140, 208, 0.7),
+      0 0 60px rgba(255, 215, 0, 0.5),
+      0 0 80px rgba(0, 206, 209, 0.4),
+      inset 0 0 30px rgba(255, 255, 255, 0.2);
+  }
 }
 
 /* ==================== 顶部导航栏美化 ==================== */
@@ -135,13 +172,23 @@ html, body, #app {
   box-shadow: 0 8px 32px rgba(255, 107, 184, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.2);
 }
 
+.brand-title:hover {
+  box-shadow:
+    0 8px 32px rgba(255, 107, 184, 0.5),
+    0 0 40px rgba(255, 215, 0, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
 .icon-pill {
   position: relative;
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .icon-pill:hover {
-  box-shadow: 0 4px 20px rgba(255, 107, 184, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  box-shadow:
+    0 4px 20px rgba(255, 107, 184, 0.6),
+    0 0 30px rgba(255, 215, 0, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
   transform: translateY(-2px) scale(1.05);
 }
 
@@ -168,8 +215,11 @@ html, body, #app {
 }
 
 .glass-panel:hover {
-  box-shadow: var(--accent-glow);
-  border-color: rgba(255, 196, 230, 0.6);
+  box-shadow:
+    var(--accent-glow),
+    0 0 60px rgba(255, 215, 0, 0.3),
+    0 0 80px rgba(0, 206, 209, 0.2);
+  border-color: rgba(255, 196, 230, 0.8);
 }
 
 /* ==================== 装饰框（右侧）美化 ==================== */
@@ -201,7 +251,9 @@ html, body, #app {
 
 .tray-item:hover {
   transform: translateX(-3px) scale(1.02);
-  box-shadow: 0 12px 32px rgba(255, 107, 184, 0.3);
+  box-shadow:
+    0 12px 32px rgba(255, 107, 184, 0.4),
+    0 0 40px rgba(255, 215, 0, 0.3);
   background: linear-gradient(135deg, rgba(255, 155, 210, 0.15) 0%, rgba(158, 231, 255, 0.08) 100%);
 }
 
@@ -222,7 +274,9 @@ html, body, #app {
 .btn-primary {
   position: relative;
   overflow: hidden;
-  box-shadow: 0 12px 36px rgba(255, 107, 184, 0.5);
+  box-shadow:
+    0 12px 36px rgba(255, 107, 184, 0.5),
+    0 0 40px rgba(255, 215, 0, 0.3);
   animation: primaryButtonGlow 2.4s ease-in-out infinite;
 }
 
@@ -233,7 +287,7 @@ html, body, #app {
   left: -100%;
   width: 100%;
   height: 100%;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent, rgba(255, 215, 0, 0.3), transparent);
   transition: left 0.6s;
 }
 
@@ -242,8 +296,17 @@ html, body, #app {
 }
 
 @keyframes primaryButtonGlow {
-  0%, 100% { box-shadow: 0 12px 36px rgba(255, 107, 184, 0.4); }
-  50% { box-shadow: 0 16px 48px rgba(255, 140, 208, 0.7); }
+  0%, 100% {
+    box-shadow:
+      0 12px 36px rgba(255, 107, 184, 0.4),
+      0 0 40px rgba(255, 215, 0, 0.3);
+  }
+  50% {
+    box-shadow:
+      0 16px 48px rgba(255, 140, 208, 0.7),
+      0 0 60px rgba(255, 215, 0, 0.5),
+      0 0 80px rgba(0, 206, 209, 0.4);
+  }
 }
 
 .btn-secondary {
@@ -323,18 +386,35 @@ html, body, #app {
 
 .ctrl-btn:hover {
   transform: translateY(-3px) scale(1.05);
-  box-shadow: 0 8px 24px rgba(255, 107, 184, 0.4);
+  box-shadow:
+    0 8px 24px rgba(255, 107, 184, 0.5),
+    0 0 40px rgba(255, 215, 0, 0.3);
 }
 
 .ctrl-btn.active,
 .ctrl-btn[data-active="true"] {
-  box-shadow: 0 8px 32px rgba(255, 107, 184, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  box-shadow:
+    0 8px 32px rgba(255, 107, 184, 0.7),
+    0 0 50px rgba(255, 215, 0, 0.5),
+    0 0 70px rgba(0, 206, 209, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3);
   animation: activeButtonGlow 2s ease-in-out infinite;
 }
 
 @keyframes activeButtonGlow {
-  0%, 100% { box-shadow: 0 8px 32px rgba(255, 107, 184, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.2); }
-  50% { box-shadow: 0 12px 44px rgba(158, 231, 255, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.3); }
+  0%, 100% {
+    box-shadow:
+      0 8px 32px rgba(255, 107, 184, 0.6),
+      0 0 50px rgba(255, 215, 0, 0.4),
+      inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  }
+  50% {
+    box-shadow:
+      0 12px 44px rgba(158, 231, 255, 0.7),
+      0 0 60px rgba(255, 215, 0, 0.6),
+      0 0 80px rgba(255, 71, 126, 0.5),
+      inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  }
 }
 
 /* ==================== 模态框美化 ==================== */
@@ -366,9 +446,11 @@ html, body, #app {
 }
 
 .modal-close:hover {
-  background: rgba(255, 107, 184, 0.3);
+  background: rgba(255, 107, 184, 0.4);
   transform: rotate(90deg) scale(1.1);
-  box-shadow: 0 4px 16px rgba(255, 107, 184, 0.4);
+  box-shadow:
+    0 4px 16px rgba(255, 107, 184, 0.5),
+    0 0 30px rgba(255, 215, 0, 0.4);
 }
 
 /* ==================== 卡片内容美化 ==================== */
@@ -379,7 +461,9 @@ html, body, #app {
 
 .card-modal-text:hover {
   background: rgba(255, 255, 255, 0.1);
-  box-shadow: inset 0 0 30px rgba(255, 196, 230, 0.2);
+  box-shadow:
+    inset 0 0 30px rgba(255, 196, 230, 0.3),
+    0 0 40px rgba(255, 215, 0, 0.2);
 }
 
 .card-nav-btn {
@@ -405,22 +489,29 @@ html, body, #app {
 }
 
 .camera-frame {
-  box-shadow: inset 0 0 20px rgba(255, 107, 184, 0.2), 0 8px 24px rgba(0, 0, 0, 0.3);
-  border-color: rgba(255, 180, 222, 0.5);
+  box-shadow:
+    inset 0 0 20px rgba(255, 107, 184, 0.3),
+    0 8px 24px rgba(0, 0, 0, 0.4),
+    0 0 30px rgba(255, 215, 0, 0.2);
+  border-color: rgba(255, 180, 222, 0.7);
 }
 
 .gesture-badge {
   animation: badgePulse 1.5s ease-in-out infinite;
+  box-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
 }
 
 @keyframes badgePulse {
-  0%, 100% { transform: scale(1); }
-  50% { transform: scale(1.05); }
+  0%, 100% { transform: scale(1); box-shadow: 0 0 20px rgba(255, 215, 0, 0.5); }
+  50% { transform: scale(1.08); box-shadow: 0 0 30px rgba(255, 215, 0, 0.8); }
 }
 
 .camera-close:hover {
   background: rgba(255, 107, 184, 0.4);
   transform: rotate(45deg) scale(1.15);
+  box-shadow:
+    0 4px 16px rgba(255, 107, 184, 0.6),
+    0 0 30px rgba(255, 215, 0, 0.4);
 }
 
 /* ==================== 提示横幅美化 ==================== */
@@ -445,25 +536,179 @@ html, body, #app {
 }
 
 .reopen-blessing:hover {
-  box-shadow: 0 12px 32px rgba(255, 107, 184, 0.5);
+  box-shadow:
+    0 12px 32px rgba(255, 107, 184, 0.6),
+    0 0 40px rgba(255, 215, 0, 0.4);
   transform: translateY(-3px) scale(1.05);
 }
 
 /* ==================== 草稿图像美化 ==================== */
 .drag-ghost {
-  filter: drop-shadow(0 0 24px rgba(255, 107, 184, 0.6));
+  filter:
+    drop-shadow(0 0 24px rgba(255, 107, 184, 0.7))
+    drop-shadow(0 0 40px rgba(255, 215, 0, 0.5))
+    drop-shadow(0 0 60px rgba(0, 206, 209, 0.4));
   animation: dragPulse 1.2s ease-in-out infinite;
 }
 
 @keyframes dragPulse {
-  0%, 100% { filter: drop-shadow(0 0 24px rgba(255, 107, 184, 0.6)); }
-  50% { filter: drop-shadow(0 0 40px rgba(255, 140, 208, 0.9)); }
+  0%, 100% {
+    filter:
+      drop-shadow(0 0 24px rgba(255, 107, 184, 0.7))
+      drop-shadow(0 0 40px rgba(255, 215, 0, 0.5))
+      drop-shadow(0 0 60px rgba(0, 206, 209, 0.4));
+  }
+  50% {
+    filter:
+      drop-shadow(0 0 40px rgba(255, 140, 208, 1))
+      drop-shadow(0 0 60px rgba(255, 215, 0, 0.8))
+      drop-shadow(0 0 80px rgba(0, 206, 209, 0.6));
+  }
+}
+
+/* ==================== 圣诞树环境光晕效果 ==================== */
+#canvas-container {
+  position: relative;
+  z-index: 1;
+}
+
+#canvas-container::after {
+  content: '';
+  position: absolute;
+  inset: -50%;
+  background:
+    radial-gradient(circle at 50% 40%, rgba(255, 215, 0, 0.15) 0%, transparent 40%),
+    radial-gradient(circle at 50% 50%, rgba(255, 71, 126, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 50% 60%, rgba(0, 206, 209, 0.1) 0%, transparent 45%);
+  pointer-events: none;
+  z-index: -1;
+  animation: treeHalo 6s ease-in-out infinite alternate;
+}
+
+@keyframes treeHalo {
+  0% {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+  100% {
+    transform: scale(1.1);
+    opacity: 1;
+  }
+}
+
+/* ==================== 飘落雪花动画 ==================== */
+.snow-container {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 100;
+  overflow: hidden;
+}
+
+.snowflake {
+  position: absolute;
+  top: -10px;
+  background: white;
+  border-radius: 50%;
+  animation: snowFall linear infinite;
+}
+
+@keyframes snowFall {
+  0% {
+    transform: translateY(-10vh) translateX(0) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(110vh) translateX(100px) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+/* ==================== 圣诞星光闪烁 ==================== */
+.stars-container {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.star {
+  position: absolute;
+  background: white;
+  border-radius: 50%;
+  animation: starTwinkle ease-in-out infinite;
+}
+
+@keyframes starTwinkle {
+  0%, 100% {
+    opacity: 0.3;
+    transform: scale(1);
+    box-shadow: 0 0 2px white;
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.3);
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.8), 0 0 20px rgba(255, 215, 0, 0.4);
+  }
+}
+
+/* ==================== 光环装饰效果 ==================== */
+.glow-orb {
+  position: fixed;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 50;
+  animation: orbFloat 4s ease-in-out infinite;
+}
+
+@keyframes orbFloat {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-30px) scale(1.1); }
+}
+
+.orb-gold {
+  width: 80px;
+  height: 80px;
+  background: radial-gradient(circle, rgba(255, 215, 0, 0.2) 0%, transparent 70%);
+  top: 10%;
+  left: 10%;
+  animation-delay: 0s;
+}
+
+.orb-pink {
+  width: 100px;
+  height: 100px;
+  background: radial-gradient(circle, rgba(255, 71, 126, 0.15) 0%, transparent 70%);
+  top: 20%;
+  right: 15%;
+  animation-delay: 1s;
+}
+
+.orb-cyan {
+  width: 90px;
+  height: 90px;
+  background: radial-gradient(circle, rgba(0, 206, 209, 0.15) 0%, transparent 70%);
+  bottom: 15%;
+  left: 20%;
+  animation-delay: 0.5s;
+}
+
+.orb-red {
+  width: 70px;
+  height: 70px;
+  background: radial-gradient(circle, rgba(220, 20, 60, 0.18) 0%, transparent 70%);
+  bottom: 10%;
+  right: 10%;
+  animation-delay: 1.5s;
 }
 
 /* ==================== 通知提示美化 ==================== */
 .toast {
   animation: toastSlideIn 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  box-shadow:
+    0 12px 36px rgba(0, 0, 0, 0.5),
+    0 0 40px rgba(255, 215, 0, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
   backdrop-filter: blur(20px);
 }
 

@@ -3,6 +3,88 @@
 (function() {
   'use strict';
 
+  // ==================== 圣诞树环境效果 ====================
+
+  // 创建雪花效果
+  function createSnow() {
+    const container = document.getElementById('snow-container');
+    if (!container) return;
+
+    const snowflakeCount = 50;
+    const colors = ['#ffffff', '#ffe6f2', '#e0f7fa', '#fff9c4'];
+
+    for (let i = 0; i < snowflakeCount; i++) {
+      const snowflake = document.createElement('div');
+      snowflake.className = 'snowflake';
+      const size = Math.random() * 6 + 2;
+      const left = Math.random() * 100;
+      const duration = Math.random() * 5 + 8;
+      const delay = Math.random() * 5;
+      const opacity = Math.random() * 0.6 + 0.3;
+
+      snowflake.style.cssText = `
+        width: ${size}px;
+        height: ${size}px;
+        left: ${left}%;
+        animation-duration: ${duration}s;
+        animation-delay: ${delay}s;
+        background: ${colors[Math.floor(Math.random() * colors.length)]};
+        opacity: ${opacity};
+      `;
+
+      container.appendChild(snowflake);
+    }
+  }
+
+  // 创建星光效果
+  function createStars() {
+    const container = document.getElementById('stars-container');
+    if (!container) return;
+
+    const starCount = 40;
+
+    for (let i = 0; i < starCount; i++) {
+      const star = document.createElement('div');
+      star.className = 'star';
+      const size = Math.random() * 3 + 1;
+      const left = Math.random() * 100;
+      const top = Math.random() * 40; // Top 40% of screen
+      const duration = Math.random() * 3 + 2;
+      const opacity = Math.random() * 0.7 + 0.3;
+
+      star.style.cssText = `
+        width: ${size}px;
+        height: ${size}px;
+        left: ${left}%;
+        top: ${top}%;
+        animation-duration: ${duration}s;
+        animation-delay: ${Math.random() * 2}s;
+        background: white;
+        opacity: ${opacity};
+      `;
+
+      container.appendChild(star);
+    }
+  }
+
+  // 创建光环装饰效果
+  function createGlowOrbs() {
+    const colors = [
+      { class: 'orb-gold', color: 'rgba(255, 215, 0, 0.2)' },
+      { class: 'orb-pink', color: 'rgba(255, 71, 126, 0.15)' },
+      { class: 'orb-cyan', color: 'rgba(0, 206, 209, 0.15)' },
+      { class: 'orb-red', color: 'rgba(220, 20, 60, 0.18)' }
+    ];
+
+    colors.forEach((orb, index) => {
+      const orbEl = document.createElement('div');
+      orbEl.className = `glow-orb ${orb.class}`;
+      orbEl.style.background = `radial-gradient(circle, ${orb.color} 0%, transparent 70%)`;
+      orbEl.style.animationDelay = `${index * 0.5}s`;
+      document.body.appendChild(orbEl);
+    });
+  }
+
   // 创建浮动粒子效果
   function createFloatingParticles() {
     const container = document.getElementById('app');
@@ -260,6 +342,11 @@
   function initialize() {
     // 创建浮动粒子
     createFloatingParticles();
+
+    // 创建圣诞环境效果
+    createSnow();
+    createStars();
+    createGlowOrbs();
 
     // 增强交互
     enhanceButtonInteractions();

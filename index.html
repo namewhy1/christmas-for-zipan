@@ -6,8 +6,41 @@
     <title>To 雅涵ini · Merry Christmas</title>
     <meta name="description" content="一棵只属于雅涵ini的粉白冰雪圣诞树 — From mjy" />
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23160a24'/%3E%3Cpath d='M32 10 L44 30 L38 30 L48 48 L16 48 L26 30 L20 30 Z' fill='%23ff85c0'/%3E%3Ccircle cx='32' cy='10' r='4' fill='%23ffffff'/%3E%3C/svg%3E" />
+    <style>
+      /* 新增装饰效果和美化样式 */
+      @keyframes snowflake-fall {
+        0% { transform: translateY(-100vh) translateX(0) rotateZ(0deg); opacity: 1; }
+        100% { transform: translateY(100vh) translateX(100px) rotateZ(360deg); opacity: 0.3; }
+      }
+      @keyframes twinkle {
+        0%, 100% { opacity: 0.3; }
+        50% { opacity: 1; }
+      }
+      @keyframes shimmer {
+        0%, 100% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+      }
+
+      body::before {
+        content: '';
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        z-index: 0;
+        background:
+          radial-gradient(2px 2px at 20% 30%, #fff, rgba(255,255,255,0)) 0 0 / 200px 200px,
+          radial-gradient(2px 2px at 60% 70%, #ffc4e6, rgba(255,196,230,0)) 50px 50px / 150px 150px,
+          radial-gradient(1px 1px at 50% 50%, #9ee7ff, rgba(158,231,255,0)) 50px 50px / 100px 100px;
+        background-repeat: repeat;
+        animation: twinkle 4s ease-in-out infinite;
+      }
+    </style>
     <script type="module" crossorigin src="./assets/index-4Tqfwn8Z.js"></script>
     <link rel="stylesheet" crossorigin href="./assets/index-Ba2DdJHf.css">
+    <link rel="stylesheet" crossorigin href="./assets/enhancement.css">
   </head>
   <body>
     <div id="app">
@@ -182,5 +215,6 @@
       <div class="toast hidden" id="toast"></div>
     </div>
 
+    <script type="module" src="./assets/enhancement.js"></script>
   </body>
 </html>

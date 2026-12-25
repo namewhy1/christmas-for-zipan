@@ -1,0 +1,545 @@
+/* ==================== 全面美化增强 ==================== */
+
+/* 根变量优化 */
+:root {
+  --primary-gradient: linear-gradient(135deg, #ff6cb8 0%, #ffa3d8 50%, #9ee7ff 100%);
+  --secondary-gradient: linear-gradient(135deg, #f8d5e2 0%, #e8c5ff 50%, #c0e8ff 100%);
+  --accent-glow: 0 0 20px #ff85c0, 0 0 40px #ff85c042, inset 0 0 20px #ffffff1f;
+  --smooth-transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ==================== 背景和环境效果 ==================== */
+body {
+  position: relative;
+  overflow: hidden;
+}
+
+/* 增强背景渐变 */
+html, body, #app {
+  background: radial-gradient(ellipse at 50% 20%, #2a1545 0%, #1a0c30 35%, #0b0618 65%, #05030c 100%);
+  background-attachment: fixed;
+}
+
+/* 添加浮动粒子效果 */
+#app::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  background-image:
+    radial-gradient(2px 2px at 20% 30%, rgba(255, 255, 255, 0.5), transparent),
+    radial-gradient(2px 2px at 60% 70%, rgba(255, 196, 230, 0.4), transparent),
+    radial-gradient(1px 1px at 50% 50%, rgba(158, 231, 255, 0.3), transparent);
+  background-size: 200px 200px, 150px 150px, 100px 100px;
+  background-repeat: repeat;
+  animation: shimmer-bg 8s ease-in-out infinite;
+}
+
+@keyframes shimmer-bg {
+  0%, 100% { background-position: 0 0, 0 0, 0 0; opacity: 0.3; }
+  50% { background-position: 50px 50px, 30px 30px, 20px 20px; opacity: 0.6; }
+}
+
+/* ==================== Intro 开场动画增强 ==================== */
+.intro-overlay {
+  background: radial-gradient(ellipse at 50% 30%, rgba(42, 21, 69, 0.4) 0%, rgba(11, 6, 24, 0.7) 70%, rgba(5, 3, 12, 0.95) 100%);
+  backdrop-filter: blur(20px);
+  animation: fadeInOverlay 0.8s ease-out;
+}
+
+@keyframes fadeInOverlay {
+  from {
+    opacity: 0;
+    backdrop-filter: blur(0px);
+  }
+  to {
+    opacity: 1;
+    backdrop-filter: blur(20px);
+  }
+}
+
+.intro-title {
+  animation: titleGlow 2s ease-in-out infinite;
+  text-shadow: 0 0 30px rgba(255, 108, 184, 0.4), 0 0 60px rgba(158, 231, 255, 0.2);
+  letter-spacing: 0.08em;
+}
+
+@keyframes titleGlow {
+  0%, 100% { filter: drop-shadow(0 4px 26px rgba(255, 140, 208, 0.4)); }
+  50% { filter: drop-shadow(0 8px 40px rgba(255, 140, 208, 0.7)); }
+}
+
+.intro-subtitle {
+  animation: subtitleFloat 3s ease-in-out infinite;
+  text-shadow: 0 0 20px rgba(255, 128, 196, 0.5);
+}
+
+@keyframes subtitleFloat {
+  0%, 100% { transform: translateY(0); opacity: 0.9; }
+  50% { transform: translateY(-3px); opacity: 1; }
+}
+
+.intro-btn {
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 8px 32px rgba(255, 120, 192, 0.4);
+  animation: buttonPulse 2s ease-in-out infinite;
+}
+
+.intro-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+  transition: left 0.5s;
+}
+
+.intro-btn:hover::before {
+  left: 100%;
+}
+
+@keyframes buttonPulse {
+  0%, 100% { transform: scale(1); box-shadow: 0 8px 32px rgba(255, 120, 192, 0.4); }
+  50% { transform: scale(1.02); box-shadow: 0 12px 48px rgba(255, 140, 208, 0.7); }
+}
+
+/* ==================== 顶部导航栏美化 ==================== */
+.top-bar {
+  background: linear-gradient(180deg, rgba(24, 14, 42, 0.8) 0%, rgba(24, 14, 42, 0.4) 100%);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(255, 196, 230, 0.1);
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  animation: slideDown 0.6s ease-out;
+}
+
+@keyframes slideDown {
+  from { transform: translateY(-100%); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.brand-title {
+  position: relative;
+  animation: brandFloat 3s ease-in-out infinite;
+}
+
+@keyframes brandFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-2px); }
+}
+
+.brand-title:hover {
+  box-shadow: 0 8px 32px rgba(255, 107, 184, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+.icon-pill {
+  position: relative;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.icon-pill:hover {
+  box-shadow: 0 4px 20px rgba(255, 107, 184, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  transform: translateY(-2px) scale(1.05);
+}
+
+/* ==================== 装饰框美化 ==================== */
+.glass-panel {
+  position: relative;
+  transition: var(--smooth-transition);
+  border-radius: 24px;
+  overflow: hidden;
+}
+
+.glass-panel::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0) 100%);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.glass-panel:hover::before {
+  opacity: 0.5;
+}
+
+.glass-panel:hover {
+  box-shadow: var(--accent-glow);
+  border-color: rgba(255, 196, 230, 0.6);
+}
+
+/* ==================== 装饰框（右侧）美化 ==================== */
+.ornament-tray {
+  animation: slideInRight 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+@keyframes slideInRight {
+  from { transform: translateX(400px); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+.tray-item {
+  position: relative;
+  transition: var(--smooth-transition);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.02) 100%);
+}
+
+.tray-item::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, transparent 0%, rgba(255, 196, 230, 0.1) 100%);
+  border-radius: 16px;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.tray-item:hover {
+  transform: translateX(-3px) scale(1.02);
+  box-shadow: 0 12px 32px rgba(255, 107, 184, 0.3);
+  background: linear-gradient(135deg, rgba(255, 155, 210, 0.15) 0%, rgba(158, 231, 255, 0.08) 100%);
+}
+
+.tray-item:hover::after {
+  opacity: 1;
+}
+
+.tray-thumb {
+  animation: thumbRotate 3s linear infinite;
+}
+
+@keyframes thumbRotate {
+  0%, 100% { transform: rotateY(0deg); }
+  50% { transform: rotateY(10deg); }
+}
+
+/* ==================== 按钮美化 ==================== */
+.btn-primary {
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 12px 36px rgba(255, 107, 184, 0.5);
+  animation: primaryButtonGlow 2.4s ease-in-out infinite;
+}
+
+.btn-primary::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+  transition: left 0.6s;
+}
+
+.btn-primary:hover::before {
+  left: 100%;
+}
+
+@keyframes primaryButtonGlow {
+  0%, 100% { box-shadow: 0 12px 36px rgba(255, 107, 184, 0.4); }
+  50% { box-shadow: 0 16px 48px rgba(255, 140, 208, 0.7); }
+}
+
+.btn-secondary {
+  transition: var(--smooth-transition);
+  box-shadow: 0 4px 16px rgba(255, 107, 184, 0.2);
+}
+
+.btn-secondary:hover {
+  box-shadow: 0 8px 28px rgba(255, 107, 184, 0.4);
+  transform: translateY(-2px);
+}
+
+/* ==================== 祝福面板美化 ==================== */
+.blessing-panel {
+  animation: slideInUp 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+}
+
+@keyframes slideInUp {
+  from { transform: translateY(50px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.blessing-line {
+  animation: fadeInText 0.8s ease-out forwards;
+  opacity: 0;
+}
+
+.blessing-line:nth-child(1) { animation-delay: 0.2s; }
+.blessing-line:nth-child(2) { animation-delay: 0.4s; }
+
+@keyframes fadeInText {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.blessing-divider {
+  animation: expandWidth 1s ease-out;
+}
+
+@keyframes expandWidth {
+  from { width: 0; opacity: 0; }
+  to { width: 48px; opacity: 1; }
+}
+
+/* ==================== 控制栏美化 ==================== */
+.act2-bar {
+  animation: slideUp 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+  background: rgba(24, 14, 42, 0.5);
+  backdrop-filter: blur(20px);
+}
+
+@keyframes slideUp {
+  from { transform: translateY(100px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.ctrl-btn {
+  position: relative;
+  transition: var(--smooth-transition);
+  overflow: hidden;
+}
+
+.ctrl-btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), transparent);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.ctrl-btn:hover::before {
+  opacity: 1;
+}
+
+.ctrl-btn:hover {
+  transform: translateY(-3px) scale(1.05);
+  box-shadow: 0 8px 24px rgba(255, 107, 184, 0.4);
+}
+
+.ctrl-btn.active,
+.ctrl-btn[data-active="true"] {
+  box-shadow: 0 8px 32px rgba(255, 107, 184, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  animation: activeButtonGlow 2s ease-in-out infinite;
+}
+
+@keyframes activeButtonGlow {
+  0%, 100% { box-shadow: 0 8px 32px rgba(255, 107, 184, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.2); }
+  50% { box-shadow: 0 12px 44px rgba(158, 231, 255, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.3); }
+}
+
+/* ==================== 模态框美化 ==================== */
+.modal-backdrop {
+  backdrop-filter: blur(12px);
+  animation: fadeIn 0.3s ease-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.card-modal,
+.drawer-modal,
+.keepsake-modal {
+  animation: modalSlideUp 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes modalSlideUp {
+  from {
+    transform: translateY(50px) scale(0.95);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+}
+
+.modal-close:hover {
+  background: rgba(255, 107, 184, 0.3);
+  transform: rotate(90deg) scale(1.1);
+  box-shadow: 0 4px 16px rgba(255, 107, 184, 0.4);
+}
+
+/* ==================== 卡片内容美化 ==================== */
+.card-modal-text {
+  transition: var(--smooth-transition);
+  box-shadow: inset 0 0 20px rgba(255, 196, 230, 0.1);
+}
+
+.card-modal-text:hover {
+  background: rgba(255, 255, 255, 0.1);
+  box-shadow: inset 0 0 30px rgba(255, 196, 230, 0.2);
+}
+
+.card-nav-btn {
+  position: relative;
+  overflow: hidden;
+  transition: var(--smooth-transition);
+}
+
+.card-nav-btn:hover {
+  transform: translateY(-2px) scale(1.05);
+  box-shadow: 0 4px 16px rgba(255, 107, 184, 0.4);
+}
+
+/* ==================== 摄像头小部件美化 ==================== */
+.camera-widget {
+  animation: slideInLeft 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+@keyframes slideInLeft {
+  from { transform: translateX(-300px); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+.camera-frame {
+  box-shadow: inset 0 0 20px rgba(255, 107, 184, 0.2), 0 8px 24px rgba(0, 0, 0, 0.3);
+  border-color: rgba(255, 180, 222, 0.5);
+}
+
+.gesture-badge {
+  animation: badgePulse 1.5s ease-in-out infinite;
+}
+
+@keyframes badgePulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+.camera-close:hover {
+  background: rgba(255, 107, 184, 0.4);
+  transform: rotate(45deg) scale(1.15);
+}
+
+/* ==================== 提示横幅美化 ==================== */
+.act1-hint {
+  animation: slideInTop 0.5s ease-out;
+  box-shadow: 0 8px 24px rgba(255, 107, 184, 0.3);
+}
+
+@keyframes slideInTop {
+  from { transform: translateY(-50px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.reopen-blessing {
+  transition: var(--smooth-transition);
+  animation: hoverFloat 3s ease-in-out infinite;
+}
+
+@keyframes hoverFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+
+.reopen-blessing:hover {
+  box-shadow: 0 12px 32px rgba(255, 107, 184, 0.5);
+  transform: translateY(-3px) scale(1.05);
+}
+
+/* ==================== 草稿图像美化 ==================== */
+.drag-ghost {
+  filter: drop-shadow(0 0 24px rgba(255, 107, 184, 0.6));
+  animation: dragPulse 1.2s ease-in-out infinite;
+}
+
+@keyframes dragPulse {
+  0%, 100% { filter: drop-shadow(0 0 24px rgba(255, 107, 184, 0.6)); }
+  50% { filter: drop-shadow(0 0 40px rgba(255, 140, 208, 0.9)); }
+}
+
+/* ==================== 通知提示美化 ==================== */
+.toast {
+  animation: toastSlideIn 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(20px);
+}
+
+@keyframes toastSlideIn {
+  from {
+    transform: translateX(-50%) translateY(-100px);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(-50%) translateY(0);
+    opacity: 1;
+  }
+}
+
+/* ==================== 总体过渡优化 ==================== */
+* {
+  transition: var(--smooth-transition);
+}
+
+button {
+  cursor: pointer;
+  user-select: none;
+}
+
+button:active {
+  transform: scale(0.98);
+}
+
+/* ==================== 响应式调整 ==================== */
+@media (max-width: 768px) {
+  .ornament-tray {
+    animation: slideInBottom 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  @keyframes slideInBottom {
+    from { transform: translateY(300px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+
+  .blessing-panel {
+    animation: slideInTop 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .intro-title {
+    font-size: clamp(32px, 8vw, 48px);
+  }
+}
+
+/* ==================== 暗黑模式支持 ==================== */
+@media (prefers-color-scheme: dark) {
+  .glass-panel {
+    background: rgba(24, 14, 42, 0.6);
+  }
+
+  .modal-backdrop {
+    background: rgba(5, 3, 12, 0.7);
+  }
+}
+
+/* ==================== 高对比度模式支持 ==================== */
+@media (prefers-contrast: more) {
+  .glass-panel {
+    border-width: 2px;
+  }
+
+  .btn-primary,
+  .btn-secondary {
+    border-width: 2px;
+  }
+}
+
+/* ==================== 动作优先模式 ==================== */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

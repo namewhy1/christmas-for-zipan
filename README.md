@@ -1,5 +1,5 @@
-# To 雅涵ini · Merry Christmas ❄️
+# To 盼盼ovo · Merry Christmas ❄️
 
-一棵只属于雅涵ini的粉白冰雪童话 3D 互动圣诞树 — From mjy
+一棵只属于盼盼的粉 3D 互动圣诞树 — From 维维
 
 🌐 Live: https://namewhy1.github.io/christmas-for-zipan/

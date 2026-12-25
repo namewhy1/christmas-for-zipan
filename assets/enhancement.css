@@ -359,6 +359,20 @@ html, body, #app {
   background: rgba(24, 14, 42, 0.5);
   backdrop-filter: blur(20px);
   z-index: 1000;
+  display: block !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+/* 强制显示控制栏，即使有 hidden 类也要显示 */
+#act2-bar,
+#act2-bar.hidden {
+  display: block !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  position: fixed !important;
+  bottom: 0 !important;
+  z-index: 10000 !important;
 }
 
 @keyframes slideUp {

@@ -492,10 +492,12 @@ button:active {
   transform: scale(0.98);
 }
 
-/* ==================== 响应式调整 ==================== */
+/* ==================== 移动端响应式 ==================== */
 @media (max-width: 768px) {
   .ornament-tray {
     animation: slideInBottom 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    width: auto !important;
+    padding: 12px;
   }
 
   @keyframes slideInBottom {
@@ -505,6 +507,8 @@ button:active {
 
   .blessing-panel {
     animation: slideInTop 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    width: auto !important;
+    padding: 16px;
   }
 
   .intro-title {
